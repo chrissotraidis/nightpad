@@ -1,5 +1,45 @@
 # Test matrix
 
+## Player summary
+
+NightPad separates what has been played on hardware from what has been checked
+in the Simulator or by automated tests.
+
+| Area | Where | Result |
+|---|---|---|
+| Launch, original menus, Start/Stop, ⋯ menu | iPad Pro 12.9-inch (6th generation), iPadOS 27.0.1 | Played by the maintainer |
+| Display and render resolution up to 4× | Same iPad | Confirmed by the maintainer |
+| Touch controls and an Xbox controller | Same iPad | Confirmed by the maintainer |
+| Level audio across missions and restarts | Same iPad | Confirmed by the maintainer |
+| 0.2.0 fixes: post-editor display, ⋯ menu audio hold, All Weapons and Unlock All in play, Nightfire default with RB weapon switching | Same iPad | Installed; awaiting the maintainer's play check |
+| The IPA PadMint builds from the public 0.2.0 recipe | Same iPad | Signed with the maintainer's team, installed over the existing app and launched; saves, layout and settings unchanged |
+| Paris tutorial, the Exchange, driving handoffs, local bot matches | iPhone and iPad Simulators (iOS 26.5 and 27) | Pass |
+| Repeated Start/Stop, action ↔ driving transitions, Stop during a movie | Simulator and Mac engine tests | Pass |
+| Complete campaign and earned mission saves | Not yet | Open |
+| iPhone hardware | Not yet | Open |
+| Four players with real controllers | Not yet | Open |
+| Long sessions, heat and battery at 2× to 4× | Not yet | Open |
+
+Automated checks, all passing on 0.2.0:
+
+- `scripts/verify_quick.sh`: host tests for input, touch layout and input,
+  settings, presentation, contrast, data import, diagnostics and saves, both
+  iOS build lanes, the link check, the privacy check and patch reconstruction.
+- `scripts/verify_engine.sh`: 13 gates that run the real engines built for
+  Mac, covering action and driving boot and lifecycle, pauses and pause
+  clocks, Stop during a driving movie and at early points, cheats, secret
+  unlocks, and engine transitions, handoffs and round trips.
+- **PadMint player check:** built the way a player's PadMint builds it, with
+  Apple's Python 3.9 and an empty PadMint folder, from a fresh checkout before
+  tagging and from the public v0.2.0 release afterwards (369 seconds), producing
+  the IPA and the game data folder from the disc image.
+
+Eleven recorded action sessions replay unchanged over 208,364 frames. That is
+regression evidence, not a full campaign completion. The detailed record is in
+[STATUS](STATUS.md) and the gate record below.
+
+## Gate record
+
 | Gate | Scenario | Target | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | G00 | Public source pins resolve exactly | Host | passed | `config/dependencies.lock.json` |

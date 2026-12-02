@@ -2,6 +2,26 @@
 
 Updated: 2026-11-04
 
+## Refinement plan
+
+The focus is stability of the original game on device. In order:
+
+1. **Confirm the 0.2.0 fixes on the iPad:** the picture after saving a touch
+   layout, audio held under the ⋯ menu, All Weapons and Unlock All in a
+   mission, and RB weapon switching on a new codename.
+2. **Play the campaign through** on device, earning and reloading mission
+   saves, including every driving mission.
+3. **Test iPhone hardware** and tune the phone touch layout.
+4. **Measure long sessions** at 2×, 3× and 4× for heat, battery and frame
+   pacing, and recommend a default for each class of device.
+5. **Split screen with up to four real controllers**, including reconnects and
+   rumble.
+6. **Audio fidelity:** reverb and positional audio closer to the Xbox.
+7. **Movie sets:** support PAL 25 fps discs and confirm other dumps.
+8. **Texture replacement** for high-resolution packs.
+9. **Online play** stays deferred until the game is stable. The research and a
+   peer-to-peer plan are in [NETPLAY-PLAN](NETPLAY-PLAN.md).
+
 ## Current focus (2026-11-04)
 
 Stability of the original build. Online play is researched and planned in

@@ -3,6 +3,25 @@
 Status: current for 0.2.0, the first public preview. Each entry says what a
 player or tester would see, what is blocked, and where the detail lives.
 
+## Summary
+
+- **Campaign completion is unverified.** Missions start, fail and replay
+  correctly, but no complete mission-results save has been earned in testing.
+- **Spatial audio is simpler than the Xbox.** The SDL audio backend mixes 3D
+  sounds with distance and panning, without the Xbox's HRTF and I3DL2 reverb.
+- **Discs with only the 30 fps movie set lack some movies.** NightPad runs them
+  in NTSC mode. The attract trailer is missing from that set, so a boot that
+  opens the attract page shows black until you press A, and one PAL ending
+  movie is unavailable.
+- **The post-editor display fix, All Weapons, Unlock All Content and RB weapon
+  switching** are new in 0.2.0 and still need a device play check.
+- **Older codenames keep Classic Bond** until changed in Controller Setup.
+- **Texture replacement is not implemented.**
+- **No online or LAN play.**
+- **Power loss during a save** is covered by host tests only.
+
+The table below has the full list, with causes and evidence.
+
 ## Open
 
 | Issue | Effect | Detail |
